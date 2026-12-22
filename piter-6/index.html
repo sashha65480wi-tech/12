@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>По району — Санкт-Петербург</title>
+  <link rel="stylesheet" href="leaf.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="panel">
+      <header>СПБ / 06 <span>59°56′ N</span></header>
+      <h1>По району <span>✳</span></h1>
+      <section><h2>01 / Прогулка</h2>
+        <label for="destination">Точка на карте</label><select id="destination"><option value="museum">Русский музей</option><option value="theatre">Александринский театр</option></select>
+        <p class="hint">Нажмите на карту, чтобы выбрать точку.</p><div id="selectedInfo" class="result">Выберите точку на карте</div>
+        <div class="button-row"><button id="nearbyBtn">Что рядом?</button><button id="distanceBtn">Расстояние</button></div>
+        <div class="button-row"><button id="wikiBtn">Википедия</button></div>
+        <div id="nearbyInfo" class="small-result"></div>
+      </section>
+      <section><h2>02 / Кафе</h2>
+        <div class="button-row"><button id="cafesBtn">Найти кафе</button><button id="densityBtn">Плотность</button></div>
+        <div class="button-row"><button id="geoBtn">GeoJSON ↓</button><button id="radiusBtn">Радиус 300 м</button></div>
+        <div id="cafeInfo" class="result">Кафе ещё не загружены</div>
+      </section>
+      <section><h2>03 / Поездка</h2>
+        <div class="button-row"><button id="routeBtn">Маршрут А → Б</button><button id="startCarBtn">Пуск</button><button id="priceBtn">Цена</button></div>
+        <div id="routeInfo" class="result">Маршрут не построен</div>
+      </section>
+      <section><h2>04 / Погода и сеть</h2>
+        <div class="button-row"><button id="weatherBtn">Прогноз</button><button id="belowBtn">Часы ниже нуля</button></div>
+        <div id="weatherInfo" class="result">Нажмите «Прогноз», чтобы получить данные Open-Meteo.</div>
+        <div id="belowInfo" class="result">Прогноз ещё не загружен</div>
+        <canvas id="weatherChart" height="150"></canvas>
+        <h3>Учебная авария</h3><div class="button-row"><button id="resetOutageBtn">Сначала</button><button id="advanceBtn">+5 мин</button></div>
+        <div id="outageInfo" class="result">Сеть работает штатно</div>
+      </section>
+      <footer>Центральный район · Санкт-Петербург<br><small>Демонстрационная учебная модель</small></footer>
+    </aside>
+    <div id="map" aria-label="Карта Санкт-Петербурга"></div>
+  </main>
+  <script src="leaf.js"></script><script src="chart.js"></script><script src="h3.js"></script><script src="heat.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
